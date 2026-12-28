@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMoksh.ing — Разрядка обвинения</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1622;
+      --bg-card: #112233;
+      --border-soft: rgba(212, 175, 55, 0.25);
+      --gold: #e5b84b;
+      --teal: #38bdf8;
+      --tamas: #ef4444;
+      --sattva: #22c55e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #152b40 0%, #09131d 65%, #060d14 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e5b84b;
+      border: 2px solid #0b1622;
+      box-shadow: 0 0 12px rgba(229, 184, 75, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].custom-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].slider-xy {
+      background: linear-gradient(90deg, #ef4444 0%, #64748b 50%, #22c55e 100%);
+    }
+
+    input[type="range"].slider-real {
+      background: linear-gradient(90deg, #ef4444 0%, #eab308 50%, #38bdf8 100%);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 0.15; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+
+    .pulse-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-ring 2.6s ease-in-out infinite;
+    }
+
+    @keyframes flow-dash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: flow-dash 1.2s linear infinite;
+    }
+
+    @keyframes float-soft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .float-soft {
+      animation: float-soft 3.4s ease-in-out infinite;
+    }
+
+    /* Плавное перемещение точки внимания в Треугольнике игры */
+    .tri-orb-transition {
+      transition: transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .tri-node-clickable {
+      cursor: pointer;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .tri-node-clickable:hover {
+      filter: brightness(1.18);
+    }
+
+    .step-enter {
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+  <div class="max-w-2xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Шапка -->
+    <header class="text-center mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-3">
+        <span>MindMoksh.ing</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span>Проработка обвинения</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+        Разрядка полярности и роли
+      </h1>
+      <p class="text-sm text-slate-400 mt-1">
+        Пошаговый разбор обвинения до свободного восприятия
+      </p>
+    </header>
+
+    <!-- Прогресс-бар -->
+    <div class="mb-6">
+      <div class="flex justify-between text-xs text-slate-400 mb-2">
+        <span id="step-label">Шаг 1 из 14</span>
+        <span id="step-name" class="text-amber-300 font-medium">Кого обвиняете</span>
+      </div>
+      <div class="w-full h-2 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-300 rounded-full" style="width: 7.14%;"></div>
+      </div>
+    </div>
+
+    <!-- Основная карточка -->
+    <main class="bg-[#112233]/90 backdrop-blur-md border border-amber-400/20 rounded-2xl p-5 sm:p-7 shadow-2xl">
+
+      <!-- ШАГ 1: Кого вы обвиняете -->
+      <section id="step-1" class="step-section step-enter space-y-4">
+        <div>
+          <h2 class="text-xl font-semibold text-white mb-1">1. Кого вы обвиняете?</h2>
+          <p class="text-xs text-slate-400 mb-3">Имя, роль или собирательный образ</p>
+          <input
+            id="who-input"
+            type="text"
+            placeholder="Например: партнёр, начальник, отец, я сам..."
+            class="w-full px-4 py-3.5 rounded-xl bg-slate-900/70 border border-slate-700 focus:border-amber-400 focus:outline-none text-white placeholder-slate-500 transition"
+          />
+        </div>
+      </section>
+
+      <!-- ШАГ 2: Какие черты они проявили (красный акцент) -->
+      <section id="step-2" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex justify-end -mt-1">
+            <span id="traits-count" class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold border border-rose-500/30">0</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-semibold text-rose-300 mb-1">2. Какие черты они проявили?</h2>
+            <p class="text-xs text-slate-400">Выпишите качества или проявления, которые вас зацепили (каждая новая строка — новый пункт)</p>
+          </div>
+        </div>
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-rose-500/40 focus-within:border-rose-400 transition overflow-hidden">
+          <div
+            id="traits-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-rose-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="traits-input"
+            rows="5"
+            placeholder="Например: высокомерие (Enter — следующая строка)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 3: Что противоположно этим чертам (зелёный акцент) -->
+      <section id="step-3" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex justify-end -mt-1">
+            <span id="traits-opposite-count" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">0</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-semibold text-emerald-300 mb-1">3. Что противоположно этим чертам?</h2>
+            <p class="text-xs text-slate-400">Какими качествами обладаете вы, должен обладать он — или как выглядит спокойное проявление</p>
+          </div>
+        </div>
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-emerald-500/40 focus-within:border-emerald-400 transition overflow-hidden">
+          <div
+            id="traits-opposite-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-emerald-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="traits-opposite-input"
+            rows="5"
+            placeholder="Например: уважение (Enter — следующая строка)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 4: Насколько хорошо или плохо (ось X) -->
+      <section id="step-4" class="step-section hidden step-enter space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex justify-end -mt-1">
+            <span id="valence-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              -5
+            </span>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-white">4. Насколько это хорошо или плохо?</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Ось X: −10 (Тамас / очень плохо) ... +10 (Саттва / хорошо)</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Карта состояния (X / Y)</span>
+            <span id="quadrant-label-x" class="text-xs font-medium text-amber-300">Тамас / Плотное отождествление</span>
+          </div>
+          <div id="map-slot-x" class="w-full max-w-[320px] mx-auto"></div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="adjustRange('valence', -1)"
+            class="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-rose-300 flex items-center justify-center transition"
+            aria-label="Уменьшить"
+          >−</button>
+          <input
+            id="valence-slider"
+            type="range"
+            min="-10"
+            max="10"
+            value="-5"
+            step="1"
+            class="custom-slider slider-xy w-full"
+            oninput="syncSliders()"
+          />
+          <button
+            type="button"
+            onclick="adjustRange('valence', 1)"
+            class="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-emerald-300 flex items-center justify-center transition"
+            aria-label="Увеличить"
+          >+</button>
+        </div>
+      </section>
+
+      <!-- ШАГ 5: Насколько реально / плотно (ось Y) + блок чакры -->
+      <section id="step-5" class="step-section hidden step-enter space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex justify-end -mt-1">
+            <span id="reality-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              3
+            </span>
+          </div>
+          <div>
+            <h2 class="text-lg font-semibold text-white">5. Насколько это реально / плотно?</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Ось Y: 1 (Шакти / жёстко, отождествление) ... 10 (Шива / прозрачно, легко)</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Карта состояния (X / Y)</span>
+            <span id="quadrant-label" class="text-xs font-medium text-amber-300">Тамас / Плотное отождествление</span>
+          </div>
+          <div id="map-slot-y" class="w-full max-w-[320px] mx-auto"></div>
+        </div>
+
+        <div id="chakra-info-box" class="rounded-2xl p-4 border transition-all duration-300 bg-orange-500/10 border-orange-500/40">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="chakra-dot" class="w-3 h-3 rounded-full bg-orange-500 shadow-sm"></span>
+            <h3 id="chakra-title" class="text-sm font-bold text-orange-300">Свадхистана — эмоциональное сцепление</h3>
+          </div>
+          <p id="chakra-desc" class="text-xs text-slate-200 leading-relaxed">
+            Сильная телесно-эмоциональная реакция: ощущение «меня задели», желание защититься или оттолкнуть.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="adjustRange('reality', -1)"
+            class="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-rose-300 flex items-center justify-center transition"
+            aria-label="Уменьшить"
+          >−</button>
+          <input
+            id="reality-slider"
+            type="range"
+            min="1"
+            max="10"
+            value="3"
+            step="1"
+            class="custom-slider slider-real w-full"
+            oninput="syncSliders()"
+          />
+          <button
+            type="button"
+            onclick="adjustRange('reality', 1)"
+            class="w-11 h-11 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-600 text-xl font-bold text-sky-300 flex items-center justify-center transition"
+            aria-label="Увеличить"
+          >+</button>
+        </div>
+      </section>
+
+      <!-- Формы и полярность (скрыт) -->
+      <section id="step-forms-hidden" class="hidden" aria-hidden="true">
+        <textarea id="form-bad-input"></textarea>
+        <textarea id="form-good-input"></textarea>
+      </section>
+
+      <!-- ШАГ 6: Памятка об игре -->
+      <section id="step-6" class="step-section hidden step-enter space-y-5">
+        <div class="text-center">
+          <h2 class="text-xl font-bold text-white">Это игра внутри ума</h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Вы — не тот, кого обвиняете, и не тот, кто обвиняет.
+          </p>
+        </div>
+
+        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <g class="float-soft">
+              <circle cx="180" cy="36" r="24" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="180" y="34" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700">ВЫ</text>
+              <text x="180" y="46" text-anchor="middle" fill="#7dd3fc" font-size="8">точка 0</text>
+            </g>
+
+            <line x1="162" y1="54" x2="82" y2="128" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4" />
+            <line x1="198" y1="54" x2="278" y2="128" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4" />
+
+            <line x1="114" y1="142" x2="246" y2="142" stroke="#ef4444" stroke-width="3" class="flow-line" />
+            <line x1="246" y1="150" x2="114" y2="150" stroke="#22c55e" stroke-width="3" class="flow-line" />
+            <rect x="148" y="126" width="64" height="22" rx="11" fill="#1e293b" stroke="#e5b84b" stroke-width="1" />
+            <text x="180" y="140" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="600">ЗАРЯД / РИДЖ</text>
+
+            <circle cx="75" cy="146" r="36" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="2" />
+            <text x="75" y="142" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">РОЛЬ «−»</text>
+            <text id="svg-who-left" x="75" y="156" text-anchor="middle" fill="#fca5a5" font-size="8.5">Обвиняемый</text>
+
+            <circle cx="285" cy="146" r="36" fill="rgba(34, 197, 94, 0.14)" stroke="#22c55e" stroke-width="2" />
+            <text x="285" y="142" text-anchor="middle" fill="#bbf7d0" font-size="10" font-weight="700">РОЛЬ «+»</text>
+            <text x="285" y="156" text-anchor="middle" fill="#86efac" font-size="8.5">Правильный Я</text>
+          </svg>
+        </div>
+
+        <div class="space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+          <p>
+            <strong class="text-amber-300">Что происходит сейчас:</strong> внутри ума столкнулись две фрагментарные формы — та, что несёт «плохие» черты, и та, что пытается удержать «правильные».
+          </p>
+          <p>
+            Пока эта структура фрагментирована, вы не можете быть спокойным в точке зрения того, кто обладает этими качествами. Заряд удерживается сопротивлением: нет свободного тока энергии и <strong class="text-white">обладательности</strong>.
+          </p>
+          <p>
+            <strong class="text-emerald-300">Задача:</strong> увидеть обе формы как роли внутри игры и вернуть себе позицию наблюдателя (точку нуля), где оба полюса теряют принудительную силу.
+          </p>
+        </div>
+      </section>
+
+      <!-- ШАГ 7: Треугольник игры -->
+      <section id="step-7" class="step-section hidden step-enter space-y-4">
+        <div class="text-center">
+          <h2 class="text-xl font-bold text-white">Треугольник игры: переключение позиций</h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Поочерёдно входите в точку зрения «НЕ-ОК» и «ОК», пока обе позиции не станут спокойными и равными
+          </p>
+        </div>
+
+        <!-- Интерактивный SVG-график Треугольника переключения -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-3 sm:p-4">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1 px-1">
+            <span>Кликайте по вершинам (включая Точку 0) или кнопке</span>
+            <span id="tri-flow-status" class="text-amber-300 font-semibold">Начните переключение · 0 циклов</span>
+          </div>
+
+          <svg viewBox="0 0 380 226" class="w-full h-auto select-none overflow-visible">
+            <defs>
+              <radialGradient id="triOrbRose" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fda4af" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#ef4444" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="triOrbEmerald" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#86efac" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#22c55e" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="triOrbSky" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Боковые грани к Наблюдателю -->
+            <line id="tri-line-left" x1="190" y1="44" x2="74" y2="168" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.85" />
+            <line id="tri-line-right" x1="190" y1="44" x2="306" y2="168" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.45" />
+
+            <!-- Нижняя ось между НЕ-ОК и ОК -->
+            <line id="tri-base-charge" x1="114" y1="165" x2="266" y2="165" stroke="#ef4444" stroke-width="2.6" class="flow-line" opacity="0.85" />
+            <line id="tri-base-flow" x1="114" y1="172" x2="266" y2="172" stroke="#22c55e" stroke-width="2.6" class="flow-line" opacity="0.55" />
+
+            <!-- Центральная плашка на нижней грани -->
+            <g onclick="toggleTriangleSide()" class="tri-node-clickable">
+              <rect id="tri-bridge-pill" x="136" y="156" width="108" height="22" rx="11" fill="#0f172a" stroke="#e5b84b" stroke-width="1.2" />
+              <text id="tri-bridge-text" x="190" y="170" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="700">ПЕРЕКЛЮЧИТЬ ↔</text>
+            </g>
+
+            <!-- ВЕРШИНА: Точка 0 (Наблюдатель) — кликабельна на графике -->
+            <g onclick="setTriangleSide('zero')" class="tri-node-clickable">
+              <circle id="tri-node-zero" cx="190" cy="44" r="27" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-width="1.6" />
+              <text x="190" y="41" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-weight="700">ТОЧКА 0</text>
+              <text x="190" y="53" text-anchor="middle" fill="#7dd3fc" font-size="7.8">Наблюдатель</text>
+            </g>
+
+            <!-- ЛЕВАЯ ВЕРШИНА: Позиция НЕ-ОК (−) -->
+            <g onclick="setTriangleSide('left')" class="tri-node-clickable">
+              <circle id="tri-node-left" cx="74" cy="168" r="38" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444" stroke-width="2.5" />
+              <text x="74" y="157" text-anchor="middle" fill="#fecaca" font-size="8.5" font-weight="700">БЫТЬ «НЕ-ОК»</text>
+              <text id="tri-svg-who" x="74" y="170" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Тот, кто (−)</text>
+              <text x="74" y="182" text-anchor="middle" fill="#fca5a5" font-size="7.5">негативные черты</text>
+            </g>
+
+            <!-- ПРАВАЯ ВЕРШИНА: Позиция ОК (+) -->
+            <g onclick="setTriangleSide('right')" class="tri-node-clickable">
+              <circle id="tri-node-right" cx="306" cy="168" r="38" fill="rgba(34, 197, 94, 0.1)" stroke="#22c55e" stroke-width="1.5" opacity="0.7" />
+              <text x="306" y="157" text-anchor="middle" fill="#bbf7d0" font-size="8.5" font-weight="700">БЫТЬ «ОК»</text>
+              <text x="306" y="170" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Позиция (+)</text>
+              <text x="306" y="182" text-anchor="middle" fill="#86efac" font-size="7.5">ок-качества</text>
+            </g>
+
+            <!-- Подвижный луч / сфера Вашего Внимания -->
+            <g id="tri-orb-group" class="tri-orb-transition" style="transform: translate(74px, 168px);">
+              <circle id="tri-orb-glow" cx="0" cy="0" r="48" fill="url(#triOrbRose)" class="pulse-node" pointer-events="none" />
+              <circle id="tri-orb-ring" cx="0" cy="0" r="41" fill="none" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="4 3" pointer-events="none" />
+              <circle id="tri-orb-core" cx="0" cy="-38" r="6" fill="#fda4af" stroke="#09131d" stroke-width="1.8" pointer-events="none" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Две карточки полюсов в один ряд над блоком описания -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div id="tri-left" onclick="setTriangleSide('left')" class="cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border-2 border-rose-500/60 bg-rose-500/12 transition-all duration-300">
+            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-rose-300 mb-1 leading-tight">Слева • Быть тем, кто «НЕ-ОК» (−)</div>
+            <p id="tri-bad-text" class="text-xs sm:text-sm text-white leading-snug break-words">—</p>
+          </div>
+          <div id="tri-right" onclick="setTriangleSide('right')" class="cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 opacity-60 transition-all duration-300">
+            <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1 leading-tight">Справа • Быть в позиции «ОК» (+)</div>
+            <p id="tri-good-text" class="text-xs sm:text-sm text-white leading-snug break-words">—</p>
+          </div>
+        </div>
+
+        <!-- Карточка активного проживания («Быть в позиции...») -->
+        <div id="tri-active-banner" class="rounded-2xl p-4 border-2 border-rose-500/50 bg-rose-500/10 transition-all duration-300 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="tri-active-role-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/25 text-rose-200 border border-rose-400/30">
+              Сейчас: Позиция «НЕ-ОК» (−)
+            </span>
+            <span class="text-[11px] text-slate-400">Циклов: <strong id="tri-counter" class="text-amber-300 text-xs">0</strong></span>
+          </div>
+
+          <p id="tri-embodiment-phrase" class="text-sm sm:text-base font-semibold text-white leading-snug">
+            «Я сейчас в позиции того, кто проявляет эти черты...»
+          </p>
+
+          <!-- Чипсы черт из прошлых шагов -->
+          <div id="tri-traits-chips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+
+          <p id="tri-hint" class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-white/10">
+            Примерьте эту точку зрения изнутри: произнесите вслух и позвольте себе <strong>просто БЫТЬ</strong> тем, кто обладает этими чертами, без сжатия и осуждения.
+          </p>
+        </div>
+
+        <!-- Кнопка переключения: плавает снизу на мобилке, пока не доскроллили до её места -->
+        <div id="tri-switch-sticky" class="sticky bottom-3 sm:static z-30 flex justify-center pt-1 transition-all duration-200">
+          <button
+            id="tri-switch-btn"
+            type="button"
+            onclick="toggleTriangleSide()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-[0_8px_28px_rgba(0,0,0,0.65)] sm:shadow-lg sm:shadow-amber-400/15 ring-4 ring-slate-950/85 sm:ring-0 transition-all active:scale-95"
+          >
+            Переключить позицию ↔
+          </button>
+        </div>
+        <div id="tri-switch-sentinel" class="h-px w-full pointer-events-none"></div>
+      </section>
+
+      <!-- ШАГ 8: 10+ Плюсов «не-ок» черты (функция минуса) -->
+      <section id="step-8" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-end gap-1.5 -mt-1">
+            <button
+              type="button"
+              onclick="toggleExample('plus-example')"
+              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
+            >Пример</button>
+            <span id="plus-count" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">0 / 10</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-emerald-300 leading-snug">8. Плюсы «не-ок» черты: зачем она нужна?</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Почему она имеет место быть и какую полезную функцию выполняет?</p>
+          </div>
+        </div>
+
+        <div id="step8-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Черты «−»: <span id="step8-traits-val" class="text-rose-300 font-medium">—</span>
+        </div>
+
+        <div id="plus-example" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed space-y-1">
+          <div>• Защищает границы и экономит энергию</div>
+          <div>• Быстро останавливает хаос без долгих уговоров</div>
+          <div>• Показывает, где я сам игнорирую свои интересы</div>
+          <div>• Убирает наивность и возвращает трезвость</div>
+        </div>
+
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-emerald-500/35 focus-within:border-emerald-400 transition overflow-hidden">
+          <div
+            id="plus-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-emerald-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="plus-textarea"
+            rows="7"
+            placeholder="Пишите по одному пункту на строку (Enter — следующий номер)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 9: 10+ Минусов залипания только в «плюсе» -->
+      <section id="step-9" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-end gap-1.5 -mt-1">
+            <button
+              type="button"
+              onclick="toggleExample('minus-example')"
+              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
+            >Пример</button>
+            <span id="minus-count" class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold border border-rose-500/30">0 / 10</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-rose-300 leading-snug">9. Минусы быть только в «плюсе»</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Чем вы платите, когда залипаете только в «правильной» роли и запрещаете себе минус?</p>
+          </div>
+        </div>
+
+        <div id="step9-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Полюс «+»: <span id="step9-traits-val" class="text-emerald-300 font-medium">—</span>
+        </div>
+
+        <div id="minus-example" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 leading-relaxed space-y-1">
+          <div>• Постоянное напряжение — нельзя расслабиться и ошибиться</div>
+          <div>• Становлюсь удобным для других в ущерб себе</div>
+          <div>• Трачу силы на удержание «правильного» образа</div>
+          <div>• Подавляю живую реакцию и коплю скрытую обиду</div>
+        </div>
+
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-rose-500/35 focus-within:border-rose-400 transition overflow-hidden">
+          <div
+            id="minus-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-rose-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="minus-textarea"
+            rows="7"
+            placeholder="Пишите по одному пункту на строку (Enter — следующий номер)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 10: Зеркало формы — где схожая форма есть у вас -->
+      <section id="step-10" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-end gap-1.5 -mt-1">
+            <button
+              type="button"
+              onclick="toggleExample('mirror-example')"
+              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
+            >Пример</button>
+            <span id="mirror-count" class="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 text-[11px] font-bold border border-violet-500/30">0</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-violet-300 leading-snug">10. Где схожая форма проявляется у вас?</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Нас цепляет та форма / точка зрения, которой мы свободно не обладаем (не можем быть в ней спокойно или не принимаем). В каких областях или циклах вы занимаете похожую роль — с другими, к себе или через запрет себе?
+            </p>
+          </div>
+        </div>
+
+        <div id="step10-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Заряженная форма: <span id="step10-traits-val" class="text-violet-300 font-medium">—</span>
+        </div>
+
+        <div id="mirror-example" class="hidden p-3 rounded-xl bg-violet-500/10 border border-violet-500/30 text-xs text-violet-200 leading-relaxed space-y-1">
+          <div>• В стрессе или с близкими включаю похожую холодность / резкость</div>
+          <div>• Поступаю так же по отношению к самому себе (давлю, обесцениваю)</div>
+          <div>• В другой области занимаю ту же позицию, но оправдываю себя</div>
+          <div>• Запрещаю себе эту черту — и злюсь, когда другой позволяет её себе</div>
+        </div>
+
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-violet-500/35 focus-within:border-violet-400 transition overflow-hidden">
+          <div
+            id="mirror-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-violet-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="mirror-textarea"
+            rows="6"
+            placeholder="Выпишите области, ситуации или циклы, где у вас есть схожая форма (Enter — новая строка)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 11: Осознание зеркала и свободного присутствия (вопрос с выбором Да / Нет) -->
+      <section id="step-11" class="step-section hidden step-enter space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-sky-300 leading-snug">
+            11. Видите ли вы, что эта точка зрения уже была в вас — а человек лишь подсветил её?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            То, что казалось чужим «минусом», на самом деле — отвергаемая точка зрения и опыт, в которой вы не могли свободно присутствовать / не помнили свою природу.
+            <span id="step11-who-val" class="text-amber-300 font-medium">Обвиняемый</span> выступил лишь зеркалом, позволившим вывести эту часть на свет.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            id="mirror-choice-yes"
+            type="button"
+            onclick="selectMirrorChoice('yes')"
+            class="py-3.5 px-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 hover:border-emerald-400/60 text-slate-200 font-semibold text-sm transition-all active:scale-95"
+          >
+            Да, вижу
+          </button>
+          <button
+            id="mirror-choice-no"
+            type="button"
+            onclick="selectMirrorChoice('no')"
+            class="py-3.5 px-4 rounded-2xl border-2 border-slate-700 bg-slate-900/70 hover:border-rose-400/50 text-slate-200 font-semibold text-sm transition-all active:scale-95"
+          >
+            Пока не вижу
+          </button>
+        </div>
+
+        <div id="mirror-choice-feedback" class="hidden rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed transition-all"></div>
+      </section>
+
+      <!-- ШАГ 12: 5–10 причин благодарности -->
+      <section id="step-12" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-end gap-1.5 -mt-1">
+            <button
+              type="button"
+              onclick="toggleExample('gratitude-example')"
+              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
+            >Пример</button>
+            <span id="gratitude-count" class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold border border-amber-500/30">0 / 5–10</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-amber-300 leading-snug">12. 5–10 причин благодарности и освобождения</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              За что вы благодарны <span id="step12-who-val" class="text-amber-200 font-medium">человеку</span> или ситуации — и какое освобождение это вам даёт, когда вы возвращаете себе эту форму?
+            </p>
+          </div>
+        </div>
+
+        <!-- Короткие векторы-подсказки про освобождение и целостность -->
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 leading-relaxed space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/90 mb-0.5">Векторы для взгляда:</div>
+          <div>• <strong class="text-slate-100">Из каких циклов обрели освобождение (мокшу)?:</strong> какой повторяющийся сценарий больше не нужно проживать?</div>
+          <div>• <strong class="text-slate-100">Что отпустили:</strong> какую борьбу, обиду или обязанность держать фасад сняли с себя?</div>
+          <div>• <strong class="text-slate-100">Чем теперь обладаете:</strong> какая сила или свобода вернулась к вам вместе с этой формой?</div>
+          <div>• <strong class="text-slate-100">В чём стали более целостным:</strong> как соединились части вас, которые раньше противостояли друг другу?</div>
+        </div>
+
+        <div id="gratitude-example" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed space-y-1">
+          <div>• Благодарю за подсветку слепой зоны — выхожу из цикла вечного «доказывания правоты»</div>
+          <div>• Отпускаю напряжение быть всегда удобным и «правильным»</div>
+          <div>• Возвращаю себе спокойную силу говорить «нет» и защищать границы без заряда</div>
+          <div>• Чувствую большую целостность — перестал воевать с этой частью внутри и снаружи</div>
+        </div>
+
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-amber-400/35 focus-within:border-amber-400 transition overflow-hidden">
+          <div
+            id="gratitude-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-amber-400/80 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="gratitude-textarea"
+            rows="6"
+            placeholder="Напишите 5–10 причин благодарности (Enter — новая строка)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 13: Сравнение ДО и ПОСЛЕ + Отчёт о прогрессе -->
+      <section id="step-13" class="step-section hidden step-enter space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex justify-end -mt-1">
+            <span id="shift-summary" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-300">X: −5 → 0 | Y: 3 → 7</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-amber-300">Сравнение состояния: ДО и ПОСЛЕ</h2>
+            <p class="text-xs text-slate-400">Подвигайте ползунки «ПОСЛЕ» и посмотрите на сдвиг</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-950/60 border border-rose-500/30 rounded-xl p-3 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-300">ДО</span>
+              <span id="before-coords-badge" class="text-[11px] text-slate-400">X: −5 · Y: 3</span>
+            </div>
+            <div id="before-map-slot" class="w-full max-w-[230px]"></div>
+          </div>
+
+          <div class="bg-slate-950/60 border border-emerald-500/30 rounded-xl p-3 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">ПОСЛЕ</span>
+              <span id="after-coords-badge" class="text-[11px] text-emerald-300/90">X: 0 · Y: 7</span>
+            </div>
+            <div id="after-map-slot" class="w-full max-w-[230px]"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex justify-between text-slate-300">
+              <span>После: Хорошо / Плохо (X)</span>
+              <span id="after-valence-val" class="font-bold text-emerald-300">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="adjustAfterRange('valence', -1)" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-rose-300 font-bold">−</button>
+              <input id="after-valence-slider" type="range" min="-10" max="10" value="0" step="1" class="custom-slider slider-xy w-full" oninput="syncAfterSliders()" />
+              <button type="button" onclick="adjustAfterRange('valence', 1)" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-emerald-300 font-bold">+</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 space-y-2">
+            <div class="flex justify-between text-slate-300">
+              <span>После: Реальность (Y)</span>
+              <span id="after-reality-val" class="font-bold text-sky-300">7</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="adjustAfterRange('reality', -1)" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-rose-300 font-bold">−</button>
+              <input id="after-reality-slider" type="range" min="1" max="10" value="7" step="1" class="custom-slider slider-real w-full" oninput="syncAfterSliders()" />
+              <button type="button" onclick="adjustAfterRange('reality', 1)" class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-sky-300 font-bold">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Динамический блок-отчёт о прогрессе -->
+        <div id="progress-report-box" class="rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/35 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Отчёт о сдвиге</span>
+            <span id="progress-delta-badge" class="text-xs font-semibold text-amber-300">ΔX: +5 · ΔY: +4</span>
+          </div>
+          <p id="progress-report-text" class="text-xs text-slate-200 leading-relaxed">
+            Заметное освобождение от отождествления: заряд по оценке снизился, а прозрачность восприятия выросла.
+          </p>
+        </div>
+      </section>
+
+      <!-- ШАГ 14: Приведение в настоящее время + Итоговое осознание + Копирование -->
+      <section id="step-14" class="step-section hidden step-enter space-y-5">
+        <div class="space-y-3">
+          <h2 class="text-lg font-bold text-sky-300">Приведение в настоящее время</h2>
+          <p class="text-xs text-slate-400">Короткое заземление, чтобы вернуть внимание в тело и текущий момент</p>
+          <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4 space-y-3">
+            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+              <input type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400 focus:ring-amber-400" />
+              <span>Оглядеться и назвать 3 реальных объекта в комнате</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+              <input type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400 focus:ring-amber-400" />
+              <span>Сделать спокойный выдох и почувствовать опору под стопами</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+              <input type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400 focus:ring-amber-400" />
+              <span>Проверить фразу «я обвиняю» — осталась ли реакция в теле?</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-semibold text-amber-300">Итоговое осознание (точка нуля)</h3>
+          <textarea
+            id="insight-input"
+            rows="3"
+            placeholder="Как сейчас ощущается эта ситуация? Что изменилось?"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900/70 border border-amber-400/30 focus:border-amber-400 focus:outline-none text-white placeholder-slate-500 text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="button"
+          onclick="copySummary()"
+          class="w-full py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition"
+        >
+          Скопировать отчёт сессии
+        </button>
+        <p id="copy-status" class="text-center text-xs text-emerald-400 hidden">Скопировано в буфер обмена</p>
+      </section>
+
+      <!-- Навигация -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-800">
+        <div class="flex items-center justify-between w-full sm:w-auto gap-3">
+          <button
+            id="prev-btn"
+            type="button"
+            onclick="changeStep(-1)"
+            class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition disabled:opacity-30 disabled:pointer-events-none shrink-0"
+            disabled
+          >← Назад</button>
+
+          <button
+            id="next-btn-mobile"
+            type="button"
+            onclick="changeStep(1)"
+            class="sm:hidden px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-semibold transition shrink-0"
+          >Далее →</button>
+        </div>
+
+        <div id="step-pagination" class="flex items-center justify-center gap-1 flex-wrap"></div>
+
+        <button
+          id="next-btn"
+          type="button"
+          onclick="changeStep(1)"
+          class="hidden sm:inline-flex px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-semibold transition shrink-0"
+        >Далее →</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 14;
+    const stepNames = [
+      'Кого обвиняете',
+      'Какие черты проявили',
+      'Что противоположно',
+      'Хорошо / Плохо (X)',
+      'Реальность / Плотность (Y)',
+      'Памятка об игре',
+      'Треугольник игры',
+      'Плюсы «не-ок» черты',
+      'Минусы только «плюса»',
+      'Где есть у вас (зеркало)',
+      'Узнавание проекции',
+      'Причины благодарности',
+      'Сравнение ДО и ПОСЛЕ',
+      'Приведение в настоящее'
+    ];
+    let triSide = 'left';
+    let triCounter = 0;
+    let mirrorChoice = null;
+
+    // SVG-карта с мелкой тетрадной сеткой, пунктирными осями, силуэтом и 7 чакрами
+    function createChakraMapSVG(prefix, dotColor = '#e5b84b') {
+      return `
+        <svg viewBox="0 0 320 278" class="w-full h-auto overflow-visible">
+          <defs>
+            <pattern id="${prefix}-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+              <path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(148, 163, 184, 0.14)" stroke-width="0.6" />
+            </pattern>
+          </defs>
+
+          <rect x="40" y="38" width="240" height="200" rx="12" fill="#0d1b2a" stroke="#1e293b" stroke-width="1.5" />
+          <rect x="40" y="38" width="240" height="200" rx="12" fill="url(#${prefix}-grid)" />
+
+          <rect x="40" y="38" width="120" height="100" rx="10" fill="rgba(56, 189, 248, 0.04)" />
+          <rect x="160" y="38" width="120" height="100" rx="10" fill="rgba(34, 197, 94, 0.05)" />
+          <rect x="40" y="138" width="120" height="100" rx="10" fill="rgba(239, 68, 68, 0.08)" />
+          <rect x="160" y="138" width="120" height="100" rx="10" fill="rgba(234, 179, 8, 0.04)" />
+
+          <!-- Пунктирные главные оси X и Y -->
+          <line x1="160" y1="38" x2="160" y2="238" stroke="rgba(226, 232, 240, 0.4)" stroke-width="1.2" stroke-dasharray="4 4" />
+          <line x1="40" y1="138" x2="280" y2="138" stroke="rgba(226, 232, 240, 0.4)" stroke-width="1.2" stroke-dasharray="4 4" />
+
+          <!-- Силуэт и 7 чакр -->
+          <g opacity="0.92" pointer-events="none">
+            <path
+              d="M160 66
+                 C170 66 175 74 175 84
+                 C175 93 171 99 167 103
+                 C167 107 170 110 177 113
+                 C190 117 198 125 205 148
+                 C211 167 215 187 216 202
+                 C216 208 205 209 203 203
+                 C201 188 196 167 190 146
+                 C188 140 185 141 185 149
+                 C185 166 186 185 188 201
+                 C190 214 191 227 191 237
+                 C191 240 171 240 170 237
+                 C169 227 167 216 164 210
+                 C162 207 158 207 156 210
+                 C153 216 151 227 150 237
+                 C149 240 129 240 129 237
+                 C129 227 130 214 132 201
+                 C134 185 135 166 135 149
+                 C135 141 132 140 130 146
+                 C124 167 119 188 117 203
+                 C115 209 104 208 104 202
+                 C105 187 109 167 115 148
+                 C122 125 130 117 143 113
+                 C150 110 153 107 153 103
+                 C149 99 145 93 145 84
+                 C145 74 150 66 160 66 Z"
+              fill="rgba(56, 189, 248, 0.06)"
+              stroke="rgba(148, 163, 184, 0.45)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+            <path
+              d="M160 39 C166 47 170 54 160 60 C150 54 154 47 160 39 Z M146 46 C154 50 158 55 154 61 C147 58 144 52 146 46 Z M174 46 C176 52 173 58 166 61 C162 55 166 50 174 46 Z"
+              fill="rgba(56, 189, 248, 0.24)"
+              stroke="rgba(125, 211, 252, 0.5)"
+              stroke-width="1"
+            />
+            <circle cx="160" cy="202" r="6" fill="#ef4444" fill-opacity="0.88" stroke="#fecaca" stroke-width="1" />
+            <circle cx="160" cy="181" r="5.5" fill="#f97316" fill-opacity="0.82" stroke="#fed7aa" stroke-width="1" />
+            <circle cx="160" cy="158" r="5.5" fill="#eab308" fill-opacity="0.82" stroke="#fef08a" stroke-width="1" />
+            <circle cx="160" cy="134" r="6" fill="#22c55e" fill-opacity="0.85" stroke="#bbf7d0" stroke-width="1" />
+            <circle cx="160" cy="109" r="5" fill="#38bdf8" fill-opacity="0.85" stroke="#bae6fd" stroke-width="1" />
+            <circle cx="160" cy="84" r="5" fill="#6366f1" fill-opacity="0.85" stroke="#c7d2fe" stroke-width="1" />
+            <circle cx="160" cy="51" r="5.5" fill="#a855f7" fill-opacity="0.9" stroke="#e9d5ff" stroke-width="1" />
+          </g>
+
+          <text x="160" y="13" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">+ Саттва</text>
+          <text x="160" y="27" text-anchor="middle" fill="#86efac" font-size="9" font-weight="500">(Шива — сознание, прозрачность)</text>
+          <text x="160" y="255" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">− Тамас</text>
+          <text x="160" y="269" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="500">(Шакти — форма, плотность)</text>
+          <text x="34" y="136" text-anchor="end" fill="#f87171" font-size="11" font-weight="700">−</text>
+          <text x="34" y="148" text-anchor="end" fill="#fca5a5" font-size="9" font-weight="500">Тамас</text>
+          <text x="286" y="136" text-anchor="start" fill="#4ade80" font-size="11" font-weight="700">+</text>
+          <text x="286" y="148" text-anchor="start" fill="#86efac" font-size="9" font-weight="500">Саттва</text>
+
+          <line id="${prefix}-guide-x" x1="160" y1="138" x2="160" y2="198" stroke="rgba(229, 184, 75, 0.35)" stroke-width="1" stroke-dasharray="3 3" />
+          <line id="${prefix}-guide-y" x1="160" y1="198" x2="100" y2="198" stroke="rgba(229, 184, 75, 0.35)" stroke-width="1" stroke-dasharray="3 3" />
+
+          <circle id="${prefix}-ring" cx="100" cy="198" r="14" fill="${dotColor}38" class="pulse-node" />
+          <circle id="${prefix}-dot" cx="100" cy="198" r="6.5" fill="${dotColor}" stroke="#09131d" stroke-width="2" />
+        </svg>
+      `;
+    }
+
+    function updateMapPoint(prefix, valence, reality) {
+      const x = 160 + (valence / 10) * 116;
+      const y = 230 - ((reality - 1) / 9) * 184;
+      const dot = document.getElementById(`${prefix}-dot`);
+      const ring = document.getElementById(`${prefix}-ring`);
+      const gx = document.getElementById(`${prefix}-guide-x`);
+      const gy = document.getElementById(`${prefix}-guide-y`);
+      if (!dot) return;
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      ring.setAttribute('cx', x);
+      ring.setAttribute('cy', y);
+      gx.setAttribute('x1', x);
+      gx.setAttribute('x2', x);
+      gx.setAttribute('y2', y);
+      gy.setAttribute('y1', y);
+      gy.setAttribute('y2', y);
+      gy.setAttribute('x2', x);
+    }
+
+    function updateChakraInfo(reality) {
+      const levels = [
+        { min: 1, max: 2, title: 'Муладхара — выживание и полное отождествление', desc: 'Реакция ощущается как угроза безопасности или выживанию. Тело сжато, ум воспринимает ситуацию как абсолютно жёсткую и незыблемую реальность.', box: 'bg-red-500/12 border-red-500/45', dot: 'bg-red-500', text: 'text-red-300' },
+        { min: 3, max: 3, title: 'Свадхистана — эмоциональное сцепление', desc: 'Сильная телесно-эмоциональная реакция: ощущение «меня задели», обида или желание срочно оттолкнуть/защититься.', box: 'bg-orange-500/12 border-orange-500/45', dot: 'bg-orange-500', text: 'text-orange-300' },
+        { min: 4, max: 5, title: 'Манипура — борьба ролей и контроля', desc: 'Напряжение вокруг права быть правым, силы и контроля. Идёт попытка продавить или удержать свою позицию.', box: 'bg-amber-500/12 border-amber-500/45', dot: 'bg-amber-400', text: 'text-amber-300' },
+        { min: 6, max: 6, title: 'Анахата — точка равновесия', desc: 'Появляется пространство для спокойного наблюдения и принятия обеих сторон без острого сжатия в теле.', box: 'bg-emerald-500/12 border-emerald-500/45', dot: 'bg-emerald-500', text: 'text-emerald-300' },
+        { min: 7, max: 8, title: 'Вишудха — ясное выражение и дистанция', desc: 'Ситуация видится как конкретная форма или поведение, а не как приговор. Можно спокойно говорить об этом.', box: 'bg-sky-500/12 border-sky-500/45', dot: 'bg-sky-400', text: 'text-sky-300' },
+        { min: 9, max: 9, title: 'Аджна — прозрачность восприятия', desc: 'Ум чётко видит саму механику игры и ролей. Привязка к сюжету становится очень лёгкой и прозрачной.', box: 'bg-indigo-500/12 border-indigo-500/45', dot: 'bg-indigo-400', text: 'text-indigo-300' },
+        { min: 10, max: 10, title: 'Сахасрара — Шива, свобода от формы', desc: 'Чистое осознание без заряда и отождествления. Обе полярности теряют принудительную силу.', box: 'bg-purple-500/12 border-purple-500/45', dot: 'bg-purple-400', text: 'text-purple-300' }
+      ];
+      const info = levels.find((l) => reality >= l.min && reality <= l.max) || levels[0];
+      const box = document.getElementById('chakra-info-box');
+      const dot = document.getElementById('chakra-dot');
+      const title = document.getElementById('chakra-title');
+      const desc = document.getElementById('chakra-desc');
+      if (!box) return;
+      box.className = `rounded-2xl p-4 border transition-all duration-300 ${info.box}`;
+      dot.className = `w-3 h-3 rounded-full shrink-0 ${info.dot}`;
+      title.className = `text-sm font-bold ${info.text}`;
+      title.textContent = info.title;
+      desc.textContent = info.desc;
+    }
+
+    function renderStepPagination() {
+      const container = document.getElementById('step-pagination');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 1; i <= totalSteps; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i;
+        btn.title = stepNames[i - 1];
+        btn.setAttribute('aria-label', `Перейти к шагу ${i}: ${stepNames[i - 1]}`);
+        btn.onclick = () => goToStep(i);
+
+        const isActive = i === currentStep;
+        btn.className = isActive
+          ? 'w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-400 text-amber-300 text-xs font-bold shadow-[0_0_10px_rgba(229,184,75,0.28)] transition'
+          : 'w-7 h-7 rounded-lg bg-slate-900/70 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-slate-200 text-xs font-medium transition';
+
+        container.appendChild(btn);
+      }
+    }
+
+    function goToStep(targetStep) {
+      if (targetStep < 1 || targetStep > totalSteps || targetStep === currentStep) return;
+
+      document.getElementById(`step-${currentStep}`).classList.add('hidden');
+      currentStep = targetStep;
+      const activeEl = document.getElementById(`step-${currentStep}`);
+      activeEl.classList.remove('hidden');
+
+      const who = document.getElementById('who-input').value.trim() || 'Обвиняемый';
+      const rawTraits = document.getElementById('traits-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ');
+      const rawFormBad = document.getElementById('form-bad-input').value.trim();
+      const rawOpposite = document.getElementById('traits-opposite-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ');
+      const rawFormGood = document.getElementById('form-good-input').value.trim();
+
+      const formBad = [rawTraits, rawFormBad].filter(Boolean).join(' • ') || 'Негативные черты и заряженная форма';
+      const formGood = [rawOpposite, rawFormGood].filter(Boolean).join(' • ') || 'Спокойные, принимаемые ОК-качества';
+
+      document.getElementById('svg-who-left').textContent = who.slice(0, 16);
+      const triSvgWho = document.getElementById('tri-svg-who');
+      if (triSvgWho) triSvgWho.textContent = who.slice(0, 13);
+      document.getElementById('tri-bad-text').textContent = formBad;
+      document.getElementById('tri-good-text').textContent = formGood;
+
+      const s8Ref = document.getElementById('step8-traits-val');
+      const s9Ref = document.getElementById('step9-traits-val');
+      const s10Ref = document.getElementById('step10-traits-val');
+      const s11Who = document.getElementById('step11-who-val');
+      const s12Who = document.getElementById('step12-who-val');
+      if (s8Ref) s8Ref.textContent = formBad;
+      if (s9Ref) s9Ref.textContent = formGood;
+      if (s10Ref) s10Ref.textContent = formBad;
+      if (s11Who) s11Who.textContent = who;
+      if (s12Who) s12Who.textContent = who;
+
+      renderTriangleState();
+      refreshAllLinedTextareas();
+
+      document.getElementById('step-label').textContent = `Шаг ${currentStep} из ${totalSteps}`;
+      document.getElementById('step-name').textContent = stepNames[currentStep - 1];
+      document.getElementById('progress-bar').style.width = `${(currentStep / totalSteps) * 100}%`;
+
+      document.getElementById('prev-btn').disabled = currentStep === 1;
+      const isLast = currentStep === totalSteps;
+      document.getElementById('next-btn').style.visibility = isLast ? 'hidden' : 'visible';
+      document.getElementById('next-btn-mobile').style.visibility = isLast ? 'hidden' : 'visible';
+
+      renderStepPagination();
+    }
+
+    function changeStep(dir) {
+      goToStep(currentStep + dir);
+    }
+
+    // Некопируемая визуальная нумерация строк для textarea (с точным учётом переноса длинных строк)
+    const linedTextareaControllers = [];
+
+    function initLinedTextarea(textareaId, gutterId, badgeId, targetTotal = 10) {
+      const textarea = document.getElementById(textareaId);
+      const gutter = document.getElementById(gutterId);
+      const badge = document.getElementById(badgeId);
+      if (!textarea || !gutter) return;
+
+      const mirror = document.createElement('div');
+      mirror.setAttribute('aria-hidden', 'true');
+      mirror.style.cssText = 'position:absolute;top:-9999px;left:-9999px;visibility:hidden;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;';
+      document.body.appendChild(mirror);
+
+      function sync() {
+        const cs = window.getComputedStyle(textarea);
+        const contentWidth = textarea.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        mirror.style.width = (contentWidth > 0 ? contentWidth : 240) + 'px';
+        mirror.style.font = cs.font;
+        mirror.style.fontSize = cs.fontSize;
+        mirror.style.fontFamily = cs.fontFamily;
+        mirror.style.lineHeight = cs.lineHeight;
+        mirror.style.letterSpacing = cs.letterSpacing;
+
+        const raw = textarea.value;
+        const lines = raw.split('\n');
+        const lineHeightPx = parseFloat(cs.lineHeight) || 22;
+
+        const gutterHtml = lines.map((line, idx) => {
+          mirror.textContent = line.length ? line : ' ';
+          const h = contentWidth > 0 ? Math.max(lineHeightPx, mirror.offsetHeight) : lineHeightPx;
+          const dim = !raw.trim() && idx === 0 ? 'opacity-45' : '';
+          return `<div class="${dim}" style="height:${h}px;">${idx + 1}.</div>`;
+        }).join('');
+
+        gutter.innerHTML = gutterHtml;
+
+        // Авто-высота поля под количество строк без лишнего внутреннего скролла
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.max(176, textarea.scrollHeight) + 'px';
+
+        if (badge) {
+          const filled = lines.filter((l) => l.trim() !== '').length;
+          badge.textContent = targetTotal ? `${filled} / ${targetTotal}` : `${filled}`;
+        }
+      }
+
+      textarea.addEventListener('input', sync);
+      window.addEventListener('resize', sync);
+      linedTextareaControllers.push(sync);
+      sync();
+    }
+
+    function refreshAllLinedTextareas() {
+      linedTextareaControllers.forEach((fn) => fn());
+    }
+
+    function adjustRange(type, delta) {
+      const el = document.getElementById(`${type}-slider`);
+      const min = Number(el.min);
+      const max = Number(el.max);
+      let nextVal = Number(el.value) + delta;
+      if (nextVal < min) nextVal = min;
+      if (nextVal > max) nextVal = max;
+      el.value = nextVal;
+      syncSliders();
+    }
+
+    function syncSliders() {
+      const valence = Number(document.getElementById('valence-slider').value);
+      const reality = Number(document.getElementById('reality-slider').value);
+
+      const vBadge = document.getElementById('valence-badge');
+      vBadge.textContent = valence > 0 ? `+${valence}` : valence;
+      vBadge.className = valence < 0
+        ? 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30'
+        : valence > 0
+          ? 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+          : 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-700/60 text-slate-200 border border-slate-600';
+
+      document.getElementById('reality-badge').textContent = reality;
+
+      updateMapPoint('mx', valence, reality);
+      updateMapPoint('my', valence, reality);
+      updateChakraInfo(reality);
+
+      const xPart = valence < 0 ? 'Тамас (плохо)' : valence > 0 ? 'Саттва (хорошо)' : 'Нейтрально';
+      const yPart = reality <= 5 ? 'Плотное отождествление' : 'Прозрачность / Шива';
+      const qText = `${xPart} · ${yPart}`;
+      const qx = document.getElementById('quadrant-label-x');
+      const qy = document.getElementById('quadrant-label');
+      if (qx) qx.textContent = qText;
+      if (qy) qy.textContent = qText;
+
+      syncAfterSliders();
+    }
+
+    function toggleExample(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function adjustAfterRange(type, delta) {
+      const el = document.getElementById(`after-${type}-slider`);
+      const min = Number(el.min);
+      const max = Number(el.max);
+      let nextVal = Number(el.value) + delta;
+      if (nextVal < min) nextVal = min;
+      if (nextVal > max) nextVal = max;
+      el.value = nextVal;
+      syncAfterSliders();
+    }
+
+    function syncAfterSliders() {
+      const bv = Number(document.getElementById('valence-slider').value);
+      const br = Number(document.getElementById('reality-slider').value);
+      const av = Number(document.getElementById('after-valence-slider').value);
+      const ar = Number(document.getElementById('after-reality-slider').value);
+
+      const fmt = (v) => (v > 0 ? `+${v}` : v);
+      document.getElementById('after-valence-val').textContent = fmt(av);
+      document.getElementById('after-reality-val').textContent = ar;
+      document.getElementById('shift-summary').textContent = `X: ${fmt(bv)} → ${fmt(av)} | Y: ${br} → ${ar}`;
+
+      const bb = document.getElementById('before-coords-badge');
+      const ab = document.getElementById('after-coords-badge');
+      if (bb) bb.textContent = `X: ${fmt(bv)} · Y: ${br}`;
+      if (ab) ab.textContent = `X: ${fmt(av)} · Y: ${ar}`;
+
+      updateMapPoint('before', bv, br);
+      updateMapPoint('after', av, ar);
+
+      // Динамический блок-отчёт о сдвиге
+      const dx = av - bv;
+      const dy = ar - br;
+      const deltaBadge = document.getElementById('progress-delta-badge');
+      const reportText = document.getElementById('progress-report-text');
+      const reportBox = document.getElementById('progress-report-box');
+      if (deltaBadge && reportText && reportBox) {
+        deltaBadge.textContent = `ΔX: ${fmt(dx)} · ΔY: ${fmt(dy)}`;
+        if (dy > 0 && dx >= 0) {
+          reportBox.className = 'rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/35 space-y-1.5';
+          reportText.textContent = `Заметное освобождение от отождествления: прозрачность восприятия выросла на ${dy} пт., а эмоциональный заряд стал мягче.`;
+        } else if (dy === 0 && dx === 0) {
+          reportBox.className = 'rounded-2xl p-4 bg-slate-800/50 border border-slate-700 space-y-1.5';
+          reportText.textContent = 'Состояние пока на том же уровне. Можно сделать ещё пару циклов переключения в треугольнике или дописать пункты 10× Плюс/Минус.';
+        } else {
+          reportBox.className = 'rounded-2xl p-4 bg-amber-500/10 border border-amber-500/35 space-y-1.5';
+          reportText.textContent = 'Часть заряда ещё ощущается или сместилась по осям — это нормально, внимание продолжает распаковывать тему.';
+        }
+      }
+    }
+
+    // Разбор введённых черт в массив тегов-чипсов
+    function splitTraitChips(str, fallback) {
+      const parts = (str || '')
+        .split(/[,;\n•]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      return parts.length ? parts.slice(0, 10) : [fallback];
+    }
+
+    // Отрисовка визуального состояния Треугольника игры (включая Точку 0 по клику на графике)
+    function renderTriangleState() {
+      const who = document.getElementById('who-input').value.trim() || 'Обвиняемый';
+      const rawTraits = document.getElementById('traits-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ');
+      const rawFormBad = document.getElementById('form-bad-input').value.trim();
+      const rawOpposite = document.getElementById('traits-opposite-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ');
+      const rawFormGood = document.getElementById('form-good-input').value.trim();
+
+      const badChips = splitTraitChips([rawTraits, rawFormBad].filter(Boolean).join(', '), 'негативные черты (−)');
+      const goodChips = splitTraitChips([rawOpposite, rawFormGood].filter(Boolean).join(', '), 'спокойные ОК-качества (+)');
+
+      const orbGroup = document.getElementById('tri-orb-group');
+      const orbGlow = document.getElementById('tri-orb-glow');
+      const orbRing = document.getElementById('tri-orb-ring');
+      const orbCore = document.getElementById('tri-orb-core');
+
+      const nodeLeft = document.getElementById('tri-node-left');
+      const nodeRight = document.getElementById('tri-node-right');
+      const nodeZero = document.getElementById('tri-node-zero');
+      const lineLeft = document.getElementById('tri-line-left');
+      const lineRight = document.getElementById('tri-line-right');
+
+      const leftCard = document.getElementById('tri-left');
+      const rightCard = document.getElementById('tri-right');
+      const banner = document.getElementById('tri-active-banner');
+      const roleTag = document.getElementById('tri-active-role-tag');
+      const phrase = document.getElementById('tri-embodiment-phrase');
+      const chipsBox = document.getElementById('tri-traits-chips');
+      const hint = document.getElementById('tri-hint');
+
+      if (!orbGroup || !banner) return;
+
+      let activeChips = [];
+      let chipClass = '';
+
+      if (triSide === 'left') {
+        orbGroup.style.transform = 'translate(74px, 168px)';
+        orbGlow.setAttribute('fill', 'url(#triOrbRose)');
+        orbRing.setAttribute('stroke', '#fda4af');
+        orbRing.setAttribute('r', '41');
+        orbCore.setAttribute('fill', '#fda4af');
+        orbCore.setAttribute('cy', '-38');
+
+        nodeLeft.setAttribute('stroke-width', '2.6');
+        nodeLeft.setAttribute('opacity', '1');
+        nodeRight.setAttribute('stroke-width', '1.4');
+        nodeRight.setAttribute('opacity', '0.6');
+        nodeZero.setAttribute('stroke-width', '1.6');
+
+        lineLeft.setAttribute('stroke', '#fb7185');
+        lineLeft.setAttribute('opacity', '0.9');
+        lineRight.setAttribute('stroke', '#475569');
+        lineRight.setAttribute('opacity', '0.4');
+
+        leftCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border-2 border-rose-500/60 bg-rose-500/12 transition-all duration-300 shadow-lg shadow-rose-500/10';
+        rightCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 opacity-60 hover:opacity-85 transition-all duration-300';
+
+        banner.className = 'rounded-2xl p-4 border-2 border-rose-500/50 bg-rose-500/10 transition-all duration-300 space-y-2.5';
+        roleTag.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/25 text-rose-200 border border-rose-400/30';
+        roleTag.textContent = `Позиция «НЕ-ОК» (−) • роль: ${who.slice(0, 18)}`;
+        phrase.textContent = `«Я сейчас в позиции того, кто проявляет: ${badChips.slice(0, 4).join(', ')}»`;
+        hint.innerHTML = 'Побудьте в точке зрения того, кто обладает этими <strong>негативными чертами</strong>. Заметьте: вы можете осознанно вместить эту роль и остаться спокойным.';
+        activeChips = badChips;
+        chipClass = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-200 border border-rose-400/30';
+      } else if (triSide === 'right') {
+        orbGroup.style.transform = 'translate(306px, 168px)';
+        orbGlow.setAttribute('fill', 'url(#triOrbEmerald)');
+        orbRing.setAttribute('stroke', '#86efac');
+        orbRing.setAttribute('r', '41');
+        orbCore.setAttribute('fill', '#86efac');
+        orbCore.setAttribute('cy', '-38');
+
+        nodeRight.setAttribute('stroke-width', '2.6');
+        nodeRight.setAttribute('opacity', '1');
+        nodeLeft.setAttribute('stroke-width', '1.4');
+        nodeLeft.setAttribute('opacity', '0.6');
+        nodeZero.setAttribute('stroke-width', '1.6');
+
+        lineRight.setAttribute('stroke', '#4ade80');
+        lineRight.setAttribute('opacity', '0.9');
+        lineLeft.setAttribute('stroke', '#475569');
+        lineLeft.setAttribute('opacity', '0.4');
+
+        leftCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border border-slate-700 bg-slate-900/60 opacity-60 hover:opacity-85 transition-all duration-300';
+        rightCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-500/60 bg-emerald-500/12 transition-all duration-300 shadow-lg shadow-emerald-500/10';
+
+        banner.className = 'rounded-2xl p-4 border-2 border-emerald-500/50 bg-emerald-500/10 transition-all duration-300 space-y-2.5';
+        roleTag.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-200 border border-emerald-400/30';
+        roleTag.textContent = 'Позиция «ОК» (+) • противоположные черты';
+        phrase.textContent = `«Я сейчас в позиции ОК — того, кто: ${goodChips.slice(0, 4).join(', ')}»`;
+        hint.innerHTML = 'Побудьте в <strong>позиции ОК</strong> спокойно и легко — без напряжения, превосходства и необходимости доказывать или защищать эту форму.';
+        activeChips = goodChips;
+        chipClass = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+      } else {
+        // triSide === 'zero' (клик по вершине ТОЧКА 0 на графике)
+        orbGroup.style.transform = 'translate(190px, 44px)';
+        orbGlow.setAttribute('fill', 'url(#triOrbSky)');
+        orbRing.setAttribute('stroke', '#7dd3fc');
+        orbRing.setAttribute('r', '31');
+        orbCore.setAttribute('fill', '#e0f2fe');
+        orbCore.setAttribute('cy', '-28');
+
+        nodeZero.setAttribute('stroke-width', '2.8');
+        nodeLeft.setAttribute('opacity', '0.9');
+        nodeRight.setAttribute('opacity', '0.9');
+        lineLeft.setAttribute('stroke', '#38bdf8');
+        lineLeft.setAttribute('opacity', '0.85');
+        lineRight.setAttribute('stroke', '#38bdf8');
+        lineRight.setAttribute('opacity', '0.85');
+
+        leftCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border border-rose-500/40 bg-rose-500/10 opacity-90 transition-all duration-300';
+        rightCard.className = 'cursor-pointer min-w-0 p-3 sm:p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 opacity-90 transition-all duration-300';
+
+        banner.className = 'rounded-2xl p-4 border-2 border-sky-400/50 bg-sky-500/10 transition-all duration-300 space-y-2.5';
+        roleTag.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/25 text-sky-200 border border-sky-400/30';
+        roleTag.textContent = '★ Точка 0 • Свободный наблюдатель';
+        phrase.textContent = '«Я вижу обе роли одновременно. Я свободен БЫТЬ или НЕ БЫТЬ в любой из них»';
+        hint.innerHTML = 'Удерживайте в поле зрения <strong>оба полюса сразу</strong>: и «НЕ-ОК», и «ОК». Почувствуйте спокойную свободу над обеими формами.';
+        activeChips = [
+          ...badChips.slice(0, 3).map((t) => `− ${t}`),
+          ...goodChips.slice(0, 3).map((t) => `+ ${t}`)
+        ];
+        chipClass = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-400/30';
+      }
+
+      chipsBox.innerHTML = activeChips
+        .map((c) => `<span class="${chipClass}">${c.replace(/</g, '&lt;')}</span>`)
+        .join('');
+
+      const pct = Math.min(100, Math.round((triCounter / 6) * 100));
+      document.getElementById('tri-counter').textContent = triCounter;
+      const statusEl = document.getElementById('tri-flow-status');
+      const baseCharge = document.getElementById('tri-base-charge');
+      const baseFlow = document.getElementById('tri-base-flow');
+
+      if (baseCharge) baseCharge.setAttribute('opacity', String(Math.max(0.2, 0.9 - pct / 130)));
+      if (baseFlow) baseFlow.setAttribute('opacity', String(Math.min(1, 0.35 + pct / 110)));
+
+      if (statusEl) {
+        statusEl.textContent = triCounter === 0
+          ? 'Начните переключение · 0 циклов'
+          : `Выполнено циклов: ${triCounter}`;
+        statusEl.className = triCounter >= 4 ? 'text-emerald-300 font-semibold' : 'text-amber-300 font-semibold';
+      }
+    }
+
+    function setTriangleSide(target) {
+      if (target === 'right' && triSide === 'left') {
+        triSide = 'right';
+      } else if (target === 'left' && triSide === 'right') {
+        triSide = 'left';
+        triCounter++;
+      } else {
+        triSide = target;
+      }
+      renderTriangleState();
+    }
+
+    function toggleTriangleSide() {
+      if (triSide === 'left') {
+        setTriangleSide('right');
+      } else if (triSide === 'right') {
+        setTriangleSide('left');
+      } else {
+        setTriangleSide('left');
+      }
+    }
+
+    // Плавающая кнопка на мобилке: убираем плавающую тень/обводку, когда доскроллили до её места
+    (function initStickySwitchObserver() {
+      const sentinel = document.getElementById('tri-switch-sentinel');
+      const btn = document.getElementById('tri-switch-btn');
+      if (!sentinel || !btn || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        const docked = entries[0].isIntersecting;
+        if (docked) {
+          btn.classList.remove('shadow-[0_8px_28px_rgba(0,0,0,0.65)]', 'ring-4', 'ring-slate-950/85');
+          btn.classList.add('shadow-lg', 'shadow-amber-400/15');
+        } else {
+          btn.classList.add('shadow-[0_8px_28px_rgba(0,0,0,0.65)]', 'ring-4', 'ring-slate-950/85');
+          btn.classList.remove('shadow-lg', 'shadow-amber-400/15');
+        }
+      }, { threshold: 0.1 });
+      io.observe(sentinel);
+    })();
+
+    function selectMirrorChoice(choice) {
+      mirrorChoice = choice;
+      const yesBtn = document.getElementById('mirror-choice-yes');
+      const noBtn = document.getElementById('mirror-choice-no');
+      const box = document.getElementById('mirror-choice-feedback');
+      if (!yesBtn || !noBtn || !box) return;
+
+      if (choice === 'yes') {
+        yesBtn.className = 'py-3.5 px-4 rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold text-sm shadow-lg shadow-emerald-500/15 transition-all';
+        noBtn.className = 'py-3.5 px-4 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-400 font-medium text-sm opacity-70 hover:opacity-95 transition-all';
+        box.className = 'rounded-2xl p-4 border border-emerald-500/35 bg-emerald-500/10 text-xs sm:text-sm text-emerald-100 leading-relaxed transition-all';
+        box.innerHTML = 'Участок заряда узнан: то, чему вы сопротивлялись, становится интегрированным опытом, и к вам возвращается свободная обладательность.';
+      } else {
+        noBtn.className = 'py-3.5 px-4 rounded-2xl border-2 border-amber-400 bg-amber-500/15 text-amber-200 font-bold text-sm shadow-lg shadow-amber-500/10 transition-all';
+        yesBtn.className = 'py-3.5 px-4 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-400 font-medium text-sm opacity-70 hover:opacity-95 transition-all';
+        box.className = 'rounded-2xl p-4 border border-amber-500/35 bg-amber-500/10 text-xs sm:text-sm text-amber-100 leading-relaxed transition-all';
+        box.innerHTML = 'Это нормально — ум не сразу отпускает старую защиту. Можно сделать ещё пару переключений на <button type="button" onclick="goToStep(7)" class="underline font-semibold text-amber-300 hover:text-amber-200">Шаге 7</button> или спокойно идти дальше.';
+      }
+    }
+
+    function copySummary() {
+      const who = document.getElementById('who-input').value.trim() || '—';
+      const traits = document.getElementById('traits-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ') || '—';
+      const traitsOpposite = document.getElementById('traits-opposite-input').value.split('\n').map((s) => s.trim()).filter(Boolean).join(', ') || '—';
+      const valence = document.getElementById('valence-slider').value;
+      const reality = document.getElementById('reality-slider').value;
+      const afterValence = document.getElementById('after-valence-slider').value;
+      const afterReality = document.getElementById('after-reality-slider').value;
+      const formBad = document.getElementById('form-bad-input').value.trim() || '—';
+      const formGood = document.getElementById('form-good-input').value.trim() || '—';
+      const insight = document.getElementById('insight-input').value.trim() || '—';
+
+      const plusItems = (document.getElementById('plus-textarea').value || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .map((l, idx) => `${idx + 1}. ${l}`);
+
+      const minusItems = (document.getElementById('minus-textarea').value || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .map((l, idx) => `${idx + 1}. ${l}`);
+
+      const mirrorItems = (document.getElementById('mirror-textarea').value || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .map((l, idx) => `${idx + 1}. ${l}`);
+
+      const gratitudeItems = (document.getElementById('gratitude-textarea').value || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .map((l, idx) => `${idx + 1}. ${l}`);
+
+      const mirrorChoiceLabel = mirrorChoice === 'yes' ? 'Да, вижу' : mirrorChoice === 'no' ? 'Пока не вижу' : '—';
+
+      const text = [
+        'MindMoksh.ing — Проработка обвинения',
+        `Кого обвиняю: ${who}`,
+        `Проявленные черты (−): ${traits}`,
+        `Противоположные черты (+): ${traitsOpposite}`,
+        `ДО: X=${valence} | Y=${reality}`,
+        `ПОСЛЕ: X=${afterValence} | Y=${afterReality}`,
+        `Циклов в треугольнике: ${triCounter}`,
+        `Осознание зеркала: ${mirrorChoiceLabel}`,
+        '',
+        'Плюсы и функция «не-ок» черты:',
+        plusItems.length ? plusItems.join('\n') : '—',
+        '',
+        'Минусы залипания только в «плюсе»:',
+        minusItems.length ? minusItems.join('\n') : '—',
+        '',
+        'Где схожая форма проявляется у меня:',
+        mirrorItems.length ? mirrorItems.join('\n') : '—',
+        '',
+        'Причины благодарности человеку / ситуации:',
+        gratitudeItems.length ? gratitudeItems.join('\n') : '—',
+        '',
+        `Итоговое осознание: ${insight}`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const status = document.getElementById('copy-status');
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2500);
+    }
+
+    document.getElementById('map-slot-x').innerHTML = createChakraMapSVG('mx', '#e5b84b');
+    document.getElementById('map-slot-y').innerHTML = createChakraMapSVG('my', '#e5b84b');
+    document.getElementById('before-map-slot').innerHTML = createChakraMapSVG('before', '#ef4444');
+    document.getElementById('after-map-slot').innerHTML = createChakraMapSVG('after', '#22c55e');
+
+    initLinedTextarea('traits-input', 'traits-gutter', 'traits-count', 0);
+    initLinedTextarea('traits-opposite-input', 'traits-opposite-gutter', 'traits-opposite-count', 0);
+    initLinedTextarea('plus-textarea', 'plus-gutter', 'plus-count', 10);
+    initLinedTextarea('minus-textarea', 'minus-gutter', 'minus-count', 10);
+    initLinedTextarea('mirror-textarea', 'mirror-gutter', 'mirror-count', 0);
+    initLinedTextarea('gratitude-textarea', 'gratitude-gutter', 'gratitude-count', '5–10');
+    renderStepPagination();
+    syncSliders();
+    renderTriangleState();
+  </script>
+</body>
+</html>
