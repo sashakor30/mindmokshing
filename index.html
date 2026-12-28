@@ -349,7 +349,7 @@
         <div class="text-center">
           <h2 class="text-xl font-bold text-white">Это игра внутри ума</h2>
           <p class="text-sm text-slate-300 mt-1">
-            Вы — не аватар обвинителя и не образ обвиняемого.
+            Вы — не тот, кого обвиняете, и не тот, кто обвиняет.
           </p>
         </div>
 
@@ -363,11 +363,11 @@
             <div id="memo-map-slot" class="w-full max-w-[235px] mx-auto"></div>
           </div>
 
-          <!-- Правый блок: схема подъёма энергии -->
+          <!-- Правый блок: схема игры ролей -->
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-between">
             <div class="w-full flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Подъём энергии</span>
-              <span class="text-[11px] text-slate-400">Нижнее Я → Точка 0</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Механика заряда</span>
+              <span class="text-[11px] text-slate-400">Точка 0 vs Роли</span>
             </div>
             <svg viewBox="0 0 360 190" class="w-full h-auto my-auto">
               <defs>
@@ -381,19 +381,10 @@
                   <stop offset="50%" stop-color="#451a03" />
                   <stop offset="100%" stop-color="#92400e" />
                 </linearGradient>
-                <linearGradient id="upStream" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.25" />
-                  <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.85" />
-                  <stop offset="100%" stop-color="#4ade80" stop-opacity="1" />
-                </linearGradient>
               </defs>
 
-              <!-- Восходящий поток энергии вверх к Точке 0 -->
-              <line x1="180" y1="112" x2="180" y2="66" stroke="url(#upStream)" stroke-width="2.5" class="flow-line" />
-              <polygon points="180,60 174,71 186,71" fill="#38bdf8" opacity="0.95" />
-
               <g class="float-soft">
-                <circle cx="180" cy="36" r="24" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="1.6" />
+                <circle cx="180" cy="36" r="24" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-width="1.5" />
                 <text x="180" y="34" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700">ВЫ</text>
                 <text x="180" y="46" text-anchor="middle" fill="#7dd3fc" font-size="8">точка 0</text>
               </g>
@@ -404,7 +395,7 @@
               <line x1="114" y1="142" x2="246" y2="142" stroke="#ef4444" stroke-width="3" class="flow-line" />
               <line x1="246" y1="150" x2="114" y2="150" stroke="#22c55e" stroke-width="3" class="flow-line" />
 
-              <!-- Острая звезда сжатой энергии внизу -->
+              <!-- Острая звезда заблокированной энергии (ЗАРЯД / РИДЖ) -->
               <circle cx="180" cy="146" r="42" fill="url(#ridgeGlow)" class="pulse-node" />
               <g class="ridge-star">
                 <polygon
@@ -414,8 +405,8 @@
                   stroke-width="1.5"
                   stroke-linejoin="miter"
                 />
-                <text x="180" y="144" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="800" letter-spacing="0.3">СЖАТИЕ</text>
-                <text x="180" y="154" text-anchor="middle" fill="#fca5a5" font-size="7" font-weight="700" letter-spacing="0.4">ВНИЗУ</text>
+                <text x="180" y="144" text-anchor="middle" fill="#fef08a" font-size="8" font-weight="800" letter-spacing="0.4">ЗАРЯД</text>
+                <text x="180" y="154" text-anchor="middle" fill="#fca5a5" font-size="7.5" font-weight="700" letter-spacing="0.5">РИДЖ</text>
               </g>
 
               <circle cx="75" cy="146" r="36" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="2" />
@@ -429,24 +420,16 @@
           </div>
         </div>
 
-        <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800 rounded-xl p-4">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Как работает разрядка и подъём энергии:</div>
-          <div class="flex gap-2.5 items-start">
-            <span class="w-5 h-5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-            <p><strong class="text-white">Застревание в нижнем Я:</strong> пока есть жёсткое «должно быть так (+)» против «нельзя быть таким (−)», энергия отражается между полюсами, как стоячая волна. Внимание «спит» в узком аватаре выживания, удовольствия или контроля и не поднимается вверх.</p>
-          </div>
-          <div class="flex gap-2.5 items-start">
-            <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-            <p><strong class="text-white">Точная точка «как есть»:</strong> любое приукрашивание или самообман усиливают узел. Рассоздать его можно только из честной текущей координаты — признав, на каком уровне (чакра, Тамас/Саттва) сейчас реально находится реакция.</p>
-          </div>
-          <div class="flex gap-2.5 items-start">
-            <span class="w-5 h-5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-            <p><strong class="text-white">Проход по уровням без залипания:</strong> нельзя перепрыгнуть наверх, оставив заряд внизу. На каждом этаже (выживаю / не выживаю, приятно / больно) вы спокойно входите в оба полюса, наблюдая их как игру тела и роли, а не себя.</p>
-          </div>
-          <div class="flex gap-2.5 items-start">
-            <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-            <p><strong class="text-white">Обнуление в Точке 0 и подъём:</strong> когда вы способны удерживать обе точки зрения сразу без сопротивления, полярности складываются в ноль. Сжатие внизу рассоздаётся, и энергия естественно поднимается вверх к ясности и свободному присутствию.</p>
-          </div>
+        <div class="space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+          <p>
+            <strong class="text-amber-300">Что происходит сейчас:</strong> внутри ума столкнулись две фрагментарные формы — та, что несёт «плохие» черты, и та, что пытается удержать «правильные».
+          </p>
+          <p>
+            Пока эта структура фрагментирована, вы не можете быть спокойным в точке зрения того, кто обладает этими качествами. Заряд удерживается сопротивлением: нет свободного тока энергии и <strong class="text-white">обладательности</strong>.
+          </p>
+          <p>
+            <strong class="text-emerald-300">Задача:</strong> увидеть обе формы как роли внутри игры и вернуть себе позицию наблюдателя (точку нуля), где оба полюса теряют принудительную силу.
+          </p>
         </div>
       </section>
 
