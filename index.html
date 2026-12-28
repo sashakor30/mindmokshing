@@ -349,7 +349,7 @@
         <div class="text-center">
           <h2 class="text-xl font-bold text-white">Это игра внутри ума</h2>
           <p class="text-sm text-slate-300 mt-1">
-            Вы — не тот, кого обвиняете, и не тот, кто обвиняет.
+            Вы — не аватар обвинителя и не образ обвиняемого.
           </p>
         </div>
 
@@ -363,11 +363,11 @@
             <div id="memo-map-slot" class="w-full max-w-[235px] mx-auto"></div>
           </div>
 
-          <!-- Правый блок: схема игры ролей -->
+          <!-- Правый блок: схема подъёма энергии -->
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-between">
             <div class="w-full flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Механика заряда</span>
-              <span class="text-[11px] text-slate-400">Точка 0 vs Роли</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Подъём энергии</span>
+              <span class="text-[11px] text-slate-400">Нижнее Я → Точка 0</span>
             </div>
             <svg viewBox="0 0 360 190" class="w-full h-auto my-auto">
               <defs>
@@ -381,10 +381,19 @@
                   <stop offset="50%" stop-color="#451a03" />
                   <stop offset="100%" stop-color="#92400e" />
                 </linearGradient>
+                <linearGradient id="upStream" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.25" />
+                  <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#4ade80" stop-opacity="1" />
+                </linearGradient>
               </defs>
 
+              <!-- Восходящий поток энергии вверх к Точке 0 -->
+              <line x1="180" y1="112" x2="180" y2="66" stroke="url(#upStream)" stroke-width="2.5" class="flow-line" />
+              <polygon points="180,60 174,71 186,71" fill="#38bdf8" opacity="0.95" />
+
               <g class="float-soft">
-                <circle cx="180" cy="36" r="24" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-width="1.5" />
+                <circle cx="180" cy="36" r="24" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="1.6" />
                 <text x="180" y="34" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700">ВЫ</text>
                 <text x="180" y="46" text-anchor="middle" fill="#7dd3fc" font-size="8">точка 0</text>
               </g>
@@ -395,7 +404,7 @@
               <line x1="114" y1="142" x2="246" y2="142" stroke="#ef4444" stroke-width="3" class="flow-line" />
               <line x1="246" y1="150" x2="114" y2="150" stroke="#22c55e" stroke-width="3" class="flow-line" />
 
-              <!-- Острая звезда заблокированной энергии (ЗАРЯД / РИДЖ) -->
+              <!-- Острая звезда сжатой энергии внизу -->
               <circle cx="180" cy="146" r="42" fill="url(#ridgeGlow)" class="pulse-node" />
               <g class="ridge-star">
                 <polygon
@@ -405,8 +414,8 @@
                   stroke-width="1.5"
                   stroke-linejoin="miter"
                 />
-                <text x="180" y="144" text-anchor="middle" fill="#fef08a" font-size="8" font-weight="800" letter-spacing="0.4">ЗАРЯД</text>
-                <text x="180" y="154" text-anchor="middle" fill="#fca5a5" font-size="7.5" font-weight="700" letter-spacing="0.5">РИДЖ</text>
+                <text x="180" y="144" text-anchor="middle" fill="#fef08a" font-size="7.5" font-weight="800" letter-spacing="0.3">СЖАТИЕ</text>
+                <text x="180" y="154" text-anchor="middle" fill="#fca5a5" font-size="7" font-weight="700" letter-spacing="0.4">ВНИЗУ</text>
               </g>
 
               <circle cx="75" cy="146" r="36" fill="rgba(239, 68, 68, 0.14)" stroke="#ef4444" stroke-width="2" />
@@ -422,13 +431,13 @@
 
         <div class="space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-900/50 border border-slate-800 rounded-xl p-4">
           <p>
-            <strong class="text-amber-300">Что происходит сейчас:</strong> внутри ума столкнулись две фрагментарные формы — та, что несёт «плохие» черты, и та, что пытается удержать «правильные».
+            <strong class="text-amber-300">Где застряла энергия:</strong> сейчас энергия сжата внизу (нижнее Я — режим защиты, контроля и выживания). Там действуют два фрагментарных аватара ума: тот, кто проявляет «не-ок» черты, и «правильный Я», который с ним борется.
           </p>
           <p>
-            Пока эта структура фрагментирована, вы не можете быть спокойным в точке зрения того, кто обладает этими качествами. Заряд удерживается сопротивлением: нет свободного тока энергии и <strong class="text-white">обладательности</strong>.
+            <strong class="text-rose-300">Почему она не поднимается:</strong> пока вы отождествлены с этой схваткой и не допускаете одну из сторон, вся энергия уходит в удержание узла внизу. Она не трансформируется и не поднимается вверх — в ясность и свободное присутствие.
           </p>
           <p>
-            <strong class="text-emerald-300">Задача:</strong> увидеть обе формы как роли внутри игры и вернуть себе позицию наблюдателя (точку нуля), где оба полюса теряют принудительную силу.
+            <strong class="text-emerald-300">Как её поднять:</strong> энергия начинает подниматься сама, как только вы выходите в Точку 0 и способны спокойно удерживать <strong class="text-white">обе</strong> роли, не залипая ни в одной. Следующий шаг нужен именно для этого.
           </p>
         </div>
       </section>
