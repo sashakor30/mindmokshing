@@ -566,8 +566,53 @@
         <div id="tri-switch-sentinel" class="h-px w-full pointer-events-none"></div>
       </section>
 
-      <!-- ШАГ 8: 10+ Плюсов «не-ок» черты (функция минуса) -->
+      <!-- ШАГ 8: Зеркало формы — где схожая форма есть у вас -->
       <section id="step-8" class="step-section hidden step-enter space-y-3.5">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-end gap-1.5 -mt-1">
+            <button
+              type="button"
+              onclick="toggleExample('mirror-example')"
+              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
+            >Пример</button>
+            <span id="mirror-count" class="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 text-[11px] font-bold border border-violet-500/30">0</span>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-violet-300 leading-snug">8. Где схожая форма проявляется у вас?</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Нас цепляет та форма / точка зрения, которой мы свободно не обладаем (не можем быть в ней спокойно или не принимаем). В каких областях или циклах вы занимаете похожую роль — с другими, к себе или через запрет себе?
+            </p>
+          </div>
+        </div>
+
+        <div id="step8-mirror-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Заряженная форма: <span id="step8-mirror-val" class="text-violet-300 font-medium">—</span>
+        </div>
+
+        <div id="mirror-example" class="hidden p-3 rounded-xl bg-violet-500/10 border border-violet-500/30 text-xs text-violet-200 leading-relaxed space-y-1">
+          <div>• В стрессе или с близкими включаю похожую холодность / резкость</div>
+          <div>• Поступаю так же по отношению к самому себе (давлю, обесцениваю)</div>
+          <div>• В другой области занимаю ту же позицию, но оправдываю себя</div>
+          <div>• Запрещаю себе эту черту — и злюсь, когда другой позволяет её себе</div>
+        </div>
+
+        <div class="relative flex rounded-xl bg-slate-900/70 border border-violet-500/35 focus-within:border-violet-400 transition overflow-hidden">
+          <div
+            id="mirror-gutter"
+            aria-hidden="true"
+            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-violet-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
+          ><div>1.</div></div>
+          <textarea
+            id="mirror-textarea"
+            rows="6"
+            placeholder="Выпишите области, ситуации или циклы, где у вас есть схожая форма (Enter — новая строка)..."
+            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- ШАГ 9: 10+ Плюсов «не-ок» черты (функция минуса) -->
+      <section id="step-9" class="step-section hidden step-enter space-y-3.5">
         <div class="space-y-1.5">
           <div class="flex items-center justify-end gap-1.5 -mt-1">
             <button
@@ -578,13 +623,13 @@
             <span id="plus-count" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">0 / 10</span>
           </div>
           <div>
-            <h2 class="text-lg font-bold text-emerald-300 leading-snug">8. Плюсы «не-ок» черты: зачем она нужна?</h2>
+            <h2 class="text-lg font-bold text-emerald-300 leading-snug">9. Плюсы «не-ок» черты: зачем она нужна?</h2>
             <p class="text-xs text-slate-400 mt-0.5">Почему она имеет место быть и какую полезную функцию выполняет?</p>
           </div>
         </div>
 
-        <div id="step8-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
-          Черты «−»: <span id="step8-traits-val" class="text-rose-300 font-medium">—</span>
+        <div id="step9-plus-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Черты «−»: <span id="step9-plus-val" class="text-rose-300 font-medium">—</span>
         </div>
 
         <div id="plus-example" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 leading-relaxed space-y-1">
@@ -609,8 +654,8 @@
         </div>
       </section>
 
-      <!-- ШАГ 9: 10+ Минусов залипания только в «плюсе» -->
-      <section id="step-9" class="step-section hidden step-enter space-y-3.5">
+      <!-- ШАГ 10: 10+ Минусов залипания только в «плюсе» -->
+      <section id="step-10" class="step-section hidden step-enter space-y-3.5">
         <div class="space-y-1.5">
           <div class="flex items-center justify-end gap-1.5 -mt-1">
             <button
@@ -621,13 +666,13 @@
             <span id="minus-count" class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[11px] font-bold border border-rose-500/30">0 / 10</span>
           </div>
           <div>
-            <h2 class="text-lg font-bold text-rose-300 leading-snug">9. Минусы быть только в «плюсе»</h2>
+            <h2 class="text-lg font-bold text-rose-300 leading-snug">10. Минусы быть только в «плюсе»</h2>
             <p class="text-xs text-slate-400 mt-0.5">Чем вы платите, когда залипаете только в «правильной» роли и запрещаете себе минус?</p>
           </div>
         </div>
 
-        <div id="step9-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
-          Полюс «+»: <span id="step9-traits-val" class="text-emerald-300 font-medium">—</span>
+        <div id="step10-minus-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
+          Полюс «+»: <span id="step10-minus-val" class="text-emerald-300 font-medium">—</span>
         </div>
 
         <div id="minus-example" class="hidden p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 leading-relaxed space-y-1">
@@ -647,51 +692,6 @@
             id="minus-textarea"
             rows="7"
             placeholder="Пишите по одному пункту на строку (Enter — следующий номер)..."
-            class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
-          ></textarea>
-        </div>
-      </section>
-
-      <!-- ШАГ 10: Зеркало формы — где схожая форма есть у вас -->
-      <section id="step-10" class="step-section hidden step-enter space-y-3.5">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-end gap-1.5 -mt-1">
-            <button
-              type="button"
-              onclick="toggleExample('mirror-example')"
-              class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] text-slate-300 transition"
-            >Пример</button>
-            <span id="mirror-count" class="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 text-[11px] font-bold border border-violet-500/30">0</span>
-          </div>
-          <div>
-            <h2 class="text-lg font-bold text-violet-300 leading-snug">10. Где схожая форма проявляется у вас?</h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Нас цепляет та форма / точка зрения, которой мы свободно не обладаем (не можем быть в ней спокойно или не принимаем). В каких областях или циклах вы занимаете похожую роль — с другими, к себе или через запрет себе?
-            </p>
-          </div>
-        </div>
-
-        <div id="step10-traits-ref" class="text-xs px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
-          Заряженная форма: <span id="step10-traits-val" class="text-violet-300 font-medium">—</span>
-        </div>
-
-        <div id="mirror-example" class="hidden p-3 rounded-xl bg-violet-500/10 border border-violet-500/30 text-xs text-violet-200 leading-relaxed space-y-1">
-          <div>• В стрессе или с близкими включаю похожую холодность / резкость</div>
-          <div>• Поступаю так же по отношению к самому себе (давлю, обесцениваю)</div>
-          <div>• В другой области занимаю ту же позицию, но оправдываю себя</div>
-          <div>• Запрещаю себе эту черту — и злюсь, когда другой позволяет её себе</div>
-        </div>
-
-        <div class="relative flex rounded-xl bg-slate-900/70 border border-violet-500/35 focus-within:border-violet-400 transition overflow-hidden">
-          <div
-            id="mirror-gutter"
-            aria-hidden="true"
-            class="select-none pointer-events-none py-3.5 pl-3 pr-2 text-right text-sm leading-relaxed font-semibold text-violet-400/75 bg-slate-950/50 border-r border-slate-800/80 min-w-[2.5rem] shrink-0"
-          ><div>1.</div></div>
-          <textarea
-            id="mirror-textarea"
-            rows="6"
-            placeholder="Выпишите области, ситуации или циклы, где у вас есть схожая форма (Enter — новая строка)..."
             class="w-full py-3.5 px-3.5 bg-transparent focus:outline-none text-white placeholder-slate-500 text-sm leading-relaxed resize-none overflow-hidden"
           ></textarea>
         </div>
@@ -932,9 +932,9 @@
       'Реальность / Плотность (Y)',
       'Памятка об игре',
       'Треугольник игры',
+      'Где есть у вас (зеркало)',
       'Плюсы «не-ок» черты',
       'Минусы только «плюса»',
-      'Где есть у вас (зеркало)',
       'Узнавание проекции',
       'Причины благодарности',
       'Сравнение ДО и ПОСЛЕ',
@@ -1121,14 +1121,14 @@
       document.getElementById('tri-bad-text').textContent = formBad;
       document.getElementById('tri-good-text').textContent = formGood;
 
-      const s8Ref = document.getElementById('step8-traits-val');
-      const s9Ref = document.getElementById('step9-traits-val');
-      const s10Ref = document.getElementById('step10-traits-val');
+      const s8Mirror = document.getElementById('step8-mirror-val');
+      const s9Plus = document.getElementById('step9-plus-val');
+      const s10Minus = document.getElementById('step10-minus-val');
       const s11Who = document.getElementById('step11-who-val');
       const s12Who = document.getElementById('step12-who-val');
-      if (s8Ref) s8Ref.textContent = formBad;
-      if (s9Ref) s9Ref.textContent = formGood;
-      if (s10Ref) s10Ref.textContent = formBad;
+      if (s8Mirror) s8Mirror.textContent = formBad;
+      if (s9Plus) s9Plus.textContent = formBad;
+      if (s10Minus) s10Minus.textContent = formGood;
       if (s11Who) s11Who.textContent = who;
       if (s12Who) s12Who.textContent = who;
 
